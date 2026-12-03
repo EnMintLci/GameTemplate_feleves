@@ -3,6 +3,8 @@ using Microsoft.Extensions.Logging;
 using GameTemplateMAUI.ViewModels;
 using GameTemplateMAUI.Pages;
 using TwoKnightsGame;
+using GameTemplateMAUI.Repo;
+
 
 namespace GameTemplateMAUI
 {
@@ -18,6 +20,8 @@ namespace GameTemplateMAUI
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+            
+            builder.Services.AddSingleton<IGameHistoryRepository, SQLiteGameHistoryRepository>();
 
             builder.Services.AddTransient<GameEngine>();
             builder.Services.AddTransient<ISession, LocalSession>();
@@ -27,6 +31,9 @@ namespace GameTemplateMAUI
 
             builder.Services.AddTransient<GamePage>();
             builder.Services.AddTransient<GameViewModel>();
+
+            builder.Services.AddTransient<GameHistoryPage>();
+            builder.Services.AddTransient<GameHistoryViewModel>();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

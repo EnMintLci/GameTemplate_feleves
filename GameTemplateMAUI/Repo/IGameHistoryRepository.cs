@@ -1,16 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TwoKnightsGame;
+﻿using TwoKnightsGame;
 
-namespace GameTemplateMAUI.Repo
+public interface IGameHistoryRepository
 {
-    public interface IGameHistoryRepository
-    {
-        Task SaveGameAsync(GameRecord game);
-        Task<List<GameRecord>> GetGames();
-        Task<GameRecord> GetGame(int id);
-    }
+    Task<GameRecord?> GetGame(int id);
+    Task<List<GameRecord>> GetGames();
+    Task SaveGameAsync(GameRecord game);
+    Task DeleteGameAsync(GameRecord game);
 }

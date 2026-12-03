@@ -16,10 +16,10 @@ namespace GameTemplateMAUI.Sessions
 
         public GameState State => _engine.State;
 
-        public LocalSession(GameEngine engine)
+        public LocalSession(GameEngine engine, IGameHistoryRepository repo)
         {
             _engine = engine;
-            
+            _repo = repo;
         }
 
         public bool RequestMove(Move move)
@@ -34,7 +34,10 @@ namespace GameTemplateMAUI.Sessions
             }
             if (State.IsTerminalState)
                 {
-                GameEnded?.Invoke(this, State); 
+                GameEnded?.Invoke(this, State);
+
+                GameRecord record = new GameRecord(DateTime.Now,_engine.State.MoveHistory);
+                _repo.SaveGameAsync(record);
             }
             return accepted;
         }

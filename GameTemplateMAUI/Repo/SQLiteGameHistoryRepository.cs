@@ -1,43 +1,68 @@
 ﻿using SQLite;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using TwoKnightsGame;
 
-namespace GameTemplateMAUI.Repo
+namespace GameTemplateMAUI.Repo;
+
+public class SQLiteGameHistoryRepository : IGameHistoryRepository
 {
-    internal class SQLiteGameHistoryRepository: IGameHistoryRepository
+    private readonly SQLiteAsyncConnection database;
+
+    private readonly Task initialization;
+
+    public SQLiteGameHistoryRepository()
     {
-        SQLite.SQLiteOpenFlags Flags =
-            SQLite.SQLiteOpenFlags.ReadWrite |
-            SQLite.SQLiteOpenFlags.Create;
+        SQLiteOpenFlags flags =
+            SQLiteOpenFlags.ReadWrite |
+            SQLiteOpenFlags.Create;
 
         string databasePath =
-            Path.Combine(FileSystem.Current.AppDataDirectory, "pets.db3");
+            Path.Combine(FileSystem.Current.AppDataDirectory, "games.db3");
 
-        SQLiteAsyncConnection database;
+        database = new SQLiteAsyncConnection(databasePath, flags);
 
-        public SQLiteGameHistoryRepository()
+        initialization = database.CreateTableAsync<GameRecord>();
+    }
+
+    public async Task<GameRecord> GetGame(int id)
+    {
+        await initialization;
+
+        GameRecord game = await database.FindAsync<GameRecord>(id);
+        game.RestoreMoveHistory();
+
+        return game;
+    }
+
+    public async Task<List<GameRecord>> GetGames()
+    {
+        await initialization;
+        var games = await database.Table<GameRecord>().ToListAsync();
+
+        if(games != null)
         {
-            database = new SQLiteAsyncConnection(databasePath, Flags);
-            database.CreateTableAsync<GameRecord>().Wait();
+            foreach (var game in games)
+            {
+                game.RestoreMoveHistory();
+            }
         }
 
-        Task<GameRecord> IGameHistoryRepository.GetGame(int id)
-        {
-            throw new NotImplementedException();
-        }
 
-        Task<List<GameRecord>> IGameHistoryRepository.GetGames()
-        {
-            throw new NotImplementedException();
-        }
+        return  games;
+    }
 
-        Task IGameHistoryRepository.SaveGameAsync(GameRecord game)
-        {
-            throw new NotImplementedException();
-        }
+    public async Task SaveGameAsync(GameRecord game)
+    {
+        await initialization;
+
+        game?.PrepareForSaving();
+
+        await database.InsertAsync(game);
+    }
+
+    public async Task DeleteGameAsync(GameRecord game)
+    {
+        await initialization;
+
+        await database.DeleteAsync(game);
     }
 }

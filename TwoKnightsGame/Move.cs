@@ -18,6 +18,6 @@ namespace TwoKnightsGame
 
         public int x { get; set; }
         public int y { get; set; }
-        public IFigure figure { get; }
+        public IFigure figure { get; set; }
     }
 }
