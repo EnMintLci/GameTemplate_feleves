@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using TwoKnightsGame;
+using GameTemplateMAUI.Pages;
+using CommunityToolkit.Mvvm.Messaging;
 
 namespace GameTemplateMAUI.ViewModels
 {
@@ -30,6 +32,34 @@ namespace GameTemplateMAUI.ViewModels
                 games.Add(g);
             }
         }
-
+        [RelayCommand]
+        private async Task DeleteGameRecordAsync(GameRecord gameRecord)
+        {
+            await _context.DeleteGameAsync(gameRecord);
+            games.Remove(gameRecord);
+        }
+        [RelayCommand]
+        private async Task GameReplay(GameRecord gameRecord)
+        {
+            var param = new ShellNavigationQueryParameters
+            {
+                {"Game", gameRecord}
+            };
+            await Shell.Current.GoToAsync(
+                nameof(GameReplayPage),param);
+        }
+        [RelayCommand]
+        private async Task ShareGameAsync(GameRecord game)
+        {
+            if (Connectivity.Current.NetworkAccess == NetworkAccess.Internet)
+            {
+                await Share.Default.RequestAsync(new ShareTextRequest()
+                {
+                    Title = "Game Summary",
+                    Text = string.Concat(game.Id, game.WhiteWon, game.MoveHistory.Count)
+                });
+            }
+            else WeakReferenceMessenger.Default.Send("no Internet.");
+        }
     }
 }

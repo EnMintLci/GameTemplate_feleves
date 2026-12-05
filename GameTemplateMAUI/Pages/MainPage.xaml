@@ -32,6 +32,7 @@
             <Button
                 Text="Game history Page"
                 Command="{Binding GameHistoryCommand}" />
+            
         </VerticalStackLayout>
     </ScrollView>
 

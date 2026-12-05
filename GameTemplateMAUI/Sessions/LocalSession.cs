@@ -36,7 +36,8 @@ namespace GameTemplateMAUI.Sessions
                 {
                 GameEnded?.Invoke(this, State);
 
-                GameRecord record = new GameRecord(DateTime.Now,_engine.State.MoveHistory);
+                bool  whitewon = State.WhiteTurns == 0;
+                GameRecord record = new GameRecord(whitewon,_engine.State.MoveHistory,_engine.StateHistory);
                 _repo.SaveGameAsync(record);
             }
             return accepted;

@@ -28,6 +28,7 @@ public class SQLiteGameHistoryRepository : IGameHistoryRepository
         await initialization;
 
         GameRecord game = await database.FindAsync<GameRecord>(id);
+        
         game.RestoreMoveHistory();
 
         return game;

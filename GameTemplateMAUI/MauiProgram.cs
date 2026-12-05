@@ -34,6 +34,9 @@ namespace GameTemplateMAUI
 
             builder.Services.AddTransient<GameHistoryPage>();
             builder.Services.AddTransient<GameHistoryViewModel>();
+
+            builder.Services.AddTransient<GameReplayPage>();
+            builder.Services.AddTransient<GameReplayViewModel>();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

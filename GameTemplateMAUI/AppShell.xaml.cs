@@ -12,6 +12,8 @@ namespace GameTemplateMAUI
             Routing.RegisterRoute(nameof(GamePage), typeof(GamePage));
 
             Routing.RegisterRoute(nameof(GameHistoryPage), typeof(GameHistoryPage));
+
+            Routing.RegisterRoute(nameof(GameReplayPage), typeof(GameReplayPage));
         }
     }
 }

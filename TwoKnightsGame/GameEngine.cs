@@ -11,7 +11,8 @@ namespace TwoKnightsGame
     public partial class GameEngine
     {
         public GameState State { get; set; } = new();
-        
+        public List<GameState> StateHistory { get; set; } = new();
+
         private bool IsMoveLegal(Move move)
         {
             if (State.WhiteTurns == 1 && move.figure == State.Board.KnightA)
@@ -47,6 +48,7 @@ namespace TwoKnightsGame
                     {
                         State.IsTerminalState = true;
                     }
+                    StateHistory.Add(State);
                     return true;
                 }
             }
