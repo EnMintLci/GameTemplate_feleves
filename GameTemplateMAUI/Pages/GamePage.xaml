@@ -30,8 +30,8 @@
                 <GridItemsLayout
                     Orientation="Vertical"
                     Span="{Binding Size}"
-                    HorizontalItemSpacing="5"
-                    VerticalItemSpacing="5" />
+                     
+                    />
             </CollectionView.ItemsLayout>
 
             <CollectionView.ItemTemplate>

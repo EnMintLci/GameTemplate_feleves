@@ -1,4 +1,5 @@
 ﻿using TwoKnightsGame;
+using GameTemplateMAUI.Models;
 
 public interface IGameHistoryRepository
 {

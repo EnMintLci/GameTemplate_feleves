@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="GameTemplateMAUI.Pages.GameReplayPage"
              Title="GameReplayPage"
+             Loaded="OnLoaded"
              >
     <VerticalStackLayout>
         <Label 
@@ -10,7 +11,76 @@
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
         <Label Text="{Binding Game.WhiteWon}"/>
-        <Label Text="{Binding Game.StateHistory.Count}"/>
+        <Label Text="{Binding Game.FinishedAt}"/>
+        <Label Text="{Binding Game.MoveHistory.Count, StringFormat='num of moves:  {0}'}"/>
+        <Label Text="{Binding Game.StateHistory.Count, StringFormat='num of states:  {0}'}"/>
+        <Label Text="{Binding Cells.Count}"/>
+
+        <CollectionView
+    ItemsSource="{Binding Cells}"
+    SelectionMode="None"
+    HeightRequest="320"
+    InputTransparent="{Binding IsGameEnded}"
+    >
+
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout
+            Orientation="Vertical"
+            Span="5"
+             
+            />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                HeightRequest="70"
+                VerticalOptions="Fill"
+                Stroke="Black"
+                StrokeThickness="1"
+                BackgroundColor="White"
+                
+                HorizontalOptions="Fill"
+                >
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+Command="{Binding Source={x:Reference GamePageN},
+                  Path=BindingContext.CellTappedCommand}"
+CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Border.Triggers>
+                            <DataTrigger
+                        TargetType="Border"
+                        Binding="{Binding IsWinningSpot}"
+                        Value="True">
+                                <Setter
+                            Property="BackgroundColor"
+                            Value="LightGreen" />
+                            </DataTrigger>
+                        </Border.Triggers>
+
+                        <Label
+                    Text="{Binding DisplayText}"
+                    FontSize="28"
+                    TextColor="Black"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center" />
+
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button Text="step forward"
+                Command="{Binding StepForwardCommand}"
+                Padding="20"/>
+        <Button Text="step forward"
+        Command="{Binding StepBackCommand}"
+        Padding="20"/>
+        
         <Label Text="hellohello"/>
     </VerticalStackLayout>
 </ContentPage>

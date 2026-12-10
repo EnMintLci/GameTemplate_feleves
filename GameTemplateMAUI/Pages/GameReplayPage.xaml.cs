@@ -10,4 +10,11 @@ public partial class GameReplayPage : ContentPage
 
 		this.BindingContext = vm;
 	}
+    private void OnLoaded(object sender, EventArgs e)
+    {
+        if (BindingContext is GameReplayViewModel vm)
+        {
+            vm.Initialize();
+        }
+    }
 }

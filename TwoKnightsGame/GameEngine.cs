@@ -10,8 +10,16 @@ namespace TwoKnightsGame
     
     public partial class GameEngine
     {
-        public GameState State { get; set; } = new();
+        public GameState State { get; set; }
         public List<GameState> StateHistory { get; set; } = new();
+
+        public GameEngine() { 
+            State = new();
+        }
+        public GameEngine(int[] wsp)
+        {
+            State = new GameState(wsp);
+        }
 
         private bool IsMoveLegal(Move move)
         {

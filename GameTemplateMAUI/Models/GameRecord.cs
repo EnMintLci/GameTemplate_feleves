@@ -1,7 +1,9 @@
 ﻿using SQLite;
 using System.Text.Json;
+using TwoKnightsGame;
 
-namespace TwoKnightsGame
+
+namespace GameTemplateMAUI.Models
 {
     public class GameRecord
     {
@@ -9,7 +11,7 @@ namespace TwoKnightsGame
         {
         }
 
-        public GameRecord(bool whitewon, List<Move[]> moveHistory,List<GameState> stateHistory)
+        public GameRecord(bool whitewon, List<Move[]> moveHistory,List<GameSnapshot> stateHistory)
         {
             FinishedAt = DateTime.Now;
             MoveHistory = moveHistory;
@@ -27,7 +29,7 @@ namespace TwoKnightsGame
         [Ignore]
         public List<Move[]> MoveHistory { get; set; } = new();
         [Ignore]
-        public List<GameState> StateHistory { get; set; } = new();
+        public List<GameSnapshot> StateHistory { get; set; } = new();
 
         // This property IS stored in SQLite.
         public string MoveHistoryJson { get; set; } = "[]";
@@ -43,7 +45,7 @@ namespace TwoKnightsGame
         {
             MoveHistory = JsonSerializer.Deserialize<List<Move[]>>(MoveHistoryJson)
                           ?? new List<Move[]>();
-            StateHistory = JsonSerializer.Deserialize<List<GameState>>(StateHistoryJson) ?? new List<GameState>();
+            StateHistory = JsonSerializer.Deserialize<List<GameSnapshot>>(StateHistoryJson) ?? new List<GameSnapshot>();
         }
     }
 }

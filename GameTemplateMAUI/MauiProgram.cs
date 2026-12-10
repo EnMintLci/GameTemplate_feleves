@@ -4,6 +4,7 @@ using GameTemplateMAUI.ViewModels;
 using GameTemplateMAUI.Pages;
 using TwoKnightsGame;
 using GameTemplateMAUI.Repo;
+using System.Text.Json;
 
 
 namespace GameTemplateMAUI
@@ -37,6 +38,8 @@ namespace GameTemplateMAUI
 
             builder.Services.AddTransient<GameReplayPage>();
             builder.Services.AddTransient<GameReplayViewModel>();
+
+            
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

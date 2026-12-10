@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using TwoKnightsGame;
 using GameTemplateMAUI.Pages;
 using CommunityToolkit.Mvvm.Messaging;
+using System.Text.Json;
+using GameTemplateMAUI.Models;
 
 namespace GameTemplateMAUI.ViewModels
 {
@@ -53,10 +55,18 @@ namespace GameTemplateMAUI.ViewModels
         {
             if (Connectivity.Current.NetworkAccess == NetworkAccess.Internet)
             {
-                await Share.Default.RequestAsync(new ShareTextRequest()
+                string json = JsonSerializer.Serialize(game);
+                string path = Path.Combine(FileSystem.Current.AppDataDirectory, "tempgame.json");
+                //await Share.Default.RequestAsync(new ShareTextRequest()
+                //{
+                //    Title = "Game Summary",
+                //    Text = string.Concat(game.Id, game.WhiteWon, game.MoveHistory.Count)
+                //}); 
+                File.WriteAllText(path, json);
+                await Share.Default.RequestAsync(new ShareFileRequest
                 {
                     Title = "Game Summary",
-                    Text = string.Concat(game.Id, game.WhiteWon, game.MoveHistory.Count)
+                    File = new ShareFile(path, "application/json")
                 });
             }
             else WeakReferenceMessenger.Default.Send("no Internet.");

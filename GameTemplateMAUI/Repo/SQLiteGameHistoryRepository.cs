@@ -1,5 +1,6 @@
 ﻿using SQLite;
 using TwoKnightsGame;
+using GameTemplateMAUI.Models;
 
 namespace GameTemplateMAUI.Repo;
 
